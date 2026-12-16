@@ -1,4 +1,4 @@
-[
+(window.__FARER_DATA=window.__FARER_DATA||{})["case-index.json"]=[
 {
 "case_id": "id-7501-1",
 "lang": "id",
@@ -3939,4 +3939,4 @@
 "300"
 ]
 }
-]
+];

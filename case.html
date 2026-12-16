@@ -10,6 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/theme.js"></script>
+<style>.embed-replay #replay-root>h2,.embed-replay #replay-root>.question,.embed-replay #replay-root>p.small{display:none!important}</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,6 +29,12 @@
   <main id="main" class="wrap">
     <nav class="small" aria-label="Breadcrumb" style="margin-top:1rem"><a href="cases.html">Case browser</a> / <span id="crumb">Case</span></nav>
     <div id="case-root"><p class="loading">Loading the case&hellip;</p></div>
+    <section class="embed-replay" aria-labelledby="replay-h">
+      <h2 id="replay-h" style="margin-top:2rem">Trace replay</h2>
+      <p class="small muted prose">Follow, step by step, how agents and native speakers searched this case.</p>
+      <form id="picker" style="display:none"><select id="p-lang"></select><input id="p-case" list="p-case-list"><datalist id="p-case-list"></datalist><input type="checkbox" id="p-human"></form>
+      <div id="replay-root"></div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -35,6 +42,7 @@
       <span><a data-paper-link>Paper (anonymous, under review)</a> &middot; <a data-code-link>Code (link after review)</a></span>
     </div>
   </footer>
-  <script type="module" src="assets/js/case.js"></script>
+  <script src="assets/js/bundle-case.js"></script>
+  <script src="assets/js/bundle-replay.js"></script>
 </body>
 </html>

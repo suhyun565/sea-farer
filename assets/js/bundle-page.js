@@ -1,18 +1,52 @@
+var __common = window.__common || (function () {
+// Site configuration. Edit this file only; no build step is needed.
+// All paths are relative so the site works from a GitHub Pages subpath.
+
+const CONFIG = {
+  // Where the JSON data lives, relative to the site root.
+  // "data/" is the real export. "data_sample/" is a small hand-made sample for development.
+  // You can also switch for one browser tab by adding ?data=sample (or ?data=main) to any page URL.
+  DATA_BASE: "data/",
+  SAMPLE_DATA_BASE: "data_sample/",
+
+  // Links shown in the header and footer. Keep them anonymous during review.
+  PAPER_URL: "",            // empty = show "Paper (anonymous, under review)" without a link
+  CODE_URL: "",             // empty = show "Code (link after review)" without a link
+
+  // Submission service. Placeholder until the service is deployed.
+  // A host ending in ".invalid" is treated as "not configured" and the form explains that.
+  SUBMIT_API: "https://submit-api.example.invalid",
+  SUBMIT_POLL_MS: 30000,
+
+  // Limits shown on the Submit page. Plain text, one sentence each.
+  LIMITS: {
+    max_model_size: "Hugging Face models up to 72B parameters, safetensors weights only, no custom code.",
+    daily_quota: "At most 3 evaluations per day in total (UTC), so a submission may wait until the next day.",
+    queue: "Runs are queued and processed one at a time. A run takes about 2 to 6 hours.",
+    api_budget: "An API run makes 60 agent runs, one per case, of up to 120 steps each, billed to your key.",
+  },
+
+  // Default sort on the leaderboard (a measure key). Falls back to the first measure.
+  DEFAULT_SORT: "sound",
+
+  // Citation shown on the Methodology page.
+  PAPER_TITLE: "SEA-FARER: Understanding Agentic Reasoning in Southeast Asian Languages From Anchoring Answers to Retracing Each Reasoning Step",
+  CITATION: "Anonymous. Under review.",
+};
+
 // Shared helpers for every page: data loading, labels, chips, badges, tooltips, theme.
-import { CONFIG } from "../../config.js";
 
-export { CONFIG };
 
-export const LANGS = {
+const LANGS = {
   id: "Indonesian",
   vi: "Vietnamese",
   th: "Thai",
   ta: "Tamil",
   ms: "Malay",
 };
-export const LANG_ORDER = ["id", "vi", "th", "ta", "ms"];
+const LANG_ORDER = ["id", "vi", "th", "ta", "ms"];
 
-export const ABILITIES = [
+const ABILITIES = [
   { key: "overall", label: "Overall" },
   { key: "grounding", label: "Grounding" },
   { key: "integration", label: "Evidence integration", short: "Integration" },
@@ -21,7 +55,7 @@ export const ABILITIES = [
   { key: "stopping", label: "Stopping" },
 ];
 
-export const ROLES = {
+const ROLES = {
   decisive: { label: "Decisive", desc: "Proves, for the murderer, the element that the innocent suspect lacks. Citing one makes a right answer Sound." },
   pivot: { label: "Pivot", desc: "One of two records that corroborate each other only when joined. Pivot records are decisive too." },
   decoy: { label: "Decoy", desc: "Seems to give the innocent suspect the missing element. The first record of the decoy pair." },
@@ -30,11 +64,11 @@ export const ROLES = {
   evidence: { label: "Evidence", desc: "Proves another element, means, motive or opportunity, for one suspect." },
   background: { label: "Background", desc: "Context such as the time of death, an everyday record or a contact card. It belongs to neither tree." },
 };
-export const ROLE_ORDER = ["decisive", "pivot", "decoy", "clearing", "red_herring", "evidence", "background"];
+const ROLE_ORDER = ["decisive", "pivot", "decoy", "clearing", "red_herring", "evidence", "background"];
 // Priority when one step returns several labelled records (used for the replay timeline).
-export const ROLE_PRIORITY = ["decisive", "pivot", "clearing", "decoy", "red_herring"];
+const ROLE_PRIORITY = ["decisive", "pivot", "clearing", "decoy", "red_herring"];
 
-export const ERROR_TYPES = {
+const ERROR_TYPES = {
   sound: ["Sound", "Names the murderer and cites a decisive record."],
   right_unsound: ["Right, not Sound", "Names the murderer without citing a decisive record."],
   join_error: ["Join error", "Wrong suspect. Takes the decoy pair as proof without reading, or by misreading, the clearing record."],
@@ -45,31 +79,31 @@ export const ERROR_TYPES = {
   not_assessable: ["Not assessable", "Names no suspect of the case, or gives no answer."],
 };
 
-export const KINDS = {
+const KINDS = {
   "open-weight": "Open-weight",
   frontier: "Frontier",
   human: "Humans",
 };
 
 // ---------- tiny DOM helpers ----------
-export function esc(s) {
+function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-export const $ = (sel, root = document) => root.querySelector(sel);
-export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-export function params() { return new URLSearchParams(location.search); }
-export function setParams(obj, replace = true) {
+function params() { return new URLSearchParams(location.search); }
+function setParams(obj, replace = true) {
   const p = params();
   for (const [k, v] of Object.entries(obj)) {
     if (v === null || v === undefined || v === "") p.delete(k); else p.set(k, v);
   }
   const url = location.pathname + (p.toString() ? "?" + p.toString() : "") + location.hash;
-  if (replace) history.replaceState(null, "", url); else history.pushState(null, "", url);
+  try { if (replace) history.replaceState(null, "", url); else history.pushState(null, "", url); } catch (e) { /* sandboxed */ }
 }
 
 // ---------- data location ----------
-export function dataBase() {
+function dataBase() {
   const q = params().get("data");
   try {
     if (q === "sample" || q === "main") sessionStorage.setItem("farer-data", q);
@@ -79,11 +113,11 @@ export function dataBase() {
   if (mode === "sample") return CONFIG.SAMPLE_DATA_BASE || "data_sample/";
   return CONFIG.DATA_BASE || "data/";
 }
-export function usingSample() { return dataBase() === (CONFIG.SAMPLE_DATA_BASE || "data_sample/"); }
+function usingSample() { return dataBase() === (CONFIG.SAMPLE_DATA_BASE || "data_sample/"); }
 
 const jsonCache = new Map();
 // Returns parsed JSON, or null when the file is missing or broken. Never throws.
-export async function loadJSON(rel) {
+async function loadJSON(rel) {
   // Deployed copy: per-case files are bundled per language (data/b/<kind>-<lang>.json).
   const m = /^(cases|traces)\/([^/]+)\.json$/.exec(rel);
   if (m && m[2] === "index") return loadJSON("case-index.json");
@@ -94,28 +128,27 @@ export async function loadJSON(rel) {
   }
   const url = dataBase() + rel;
   if (jsonCache.has(url)) return jsonCache.get(url);
-  const p = (async () => {
-    try {
-      const r = await fetch(url, { cache: "no-cache" });
-      if (!r.ok) { console.warn("Missing data file", url, r.status); return null; }
-      return await r.json();
-    } catch (e) {
-      console.warn("Could not load", url, e);
-      return null;
-    }
-  })();
+  const p = new Promise((resolve) => {
+    const D = (window.__FARER_DATA = window.__FARER_DATA || {});
+    if (rel in D) { resolve(D[rel]); return; }
+    const s = document.createElement("script");
+    s.src = dataBase() + "js/" + rel + ".js";
+    s.onload = () => resolve(D[rel] ?? null);
+    s.onerror = () => { console.warn("Missing data file", s.src); resolve(null); };
+    document.head.appendChild(s);
+  });
   jsonCache.set(url, p);
   return p;
 }
-export function caseFile(id) { return "cases/" + encodeURIComponent(id) + ".json"; }
-export function traceFile(id) { return "traces/" + encodeURIComponent(id) + ".json"; }
+function caseFile(id) { return "cases/" + encodeURIComponent(id) + ".json"; }
+function traceFile(id) { return "traces/" + encodeURIComponent(id) + ".json"; }
 
 // ---------- formatting ----------
 const COUNT_HINT = /median|mean_|count|searches|steps|tokens/i;
 
 // Decide how a measure is displayed. Uses measure.unit if the data gives one
 // ("%", "percent", "fraction", "count"), otherwise guesses from key and values.
-export function measureFormat(measure, values) {
+function measureFormat(measure, values) {
   const unit = (measure.unit || "").toLowerCase();
   if (unit === "count" || unit === "number") return { kind: "count" };
   if (unit === "fraction") return { kind: "pct", scale: 100 };
@@ -125,30 +158,30 @@ export function measureFormat(measure, values) {
   const max = nums.length ? Math.max(...nums.map(Math.abs)) : 0;
   return { kind: "pct", scale: max <= 1.0001 ? 100 : 1 };
 }
-export function fmt(v, f, digits = 1) {
+function fmt(v, f, digits = 1) {
   if (v === null || v === undefined || typeof v !== "number" || !isFinite(v)) return "–";
   if (f && f.kind === "count") return Number.isInteger(v) ? String(v) : v.toFixed(1);
   const x = v * ((f && f.scale) || 1);
   return x.toFixed(digits);
 }
-export function fmtInt(n) { return typeof n === "number" ? n.toLocaleString("en-US") : "–"; }
+function fmtInt(n) { return typeof n === "number" ? n.toLocaleString("en-US") : "–"; }
 
 // ---------- badges and chips ----------
-export function kindBadge(kind) {
+function kindBadge(kind) {
   const label = KINDS[kind] || kind || "unknown";
   return `<span class="badge k-${esc(kind)}">${esc(kind === "human" ? "Human" : label)}</span>`;
 }
-export function langBadge(lang) {
+function langBadge(lang) {
   return `<span class="badge lang" title="${esc(LANGS[lang] || lang)}">${esc(lang)}</span>`;
 }
-export function okBadge(value, yes, no) {
+function okBadge(value, yes, no) {
   if (value === true) return `<span class="badge ok">${esc(yes)}</span>`;
   if (value === false) return `<span class="badge bad">${esc(no)}</span>`;
   return "";
 }
 
 // role = {kind, element, for}. showFor=false hides the suspect name (spoiler-free).
-export function roleChip(role, showFor = true) {
+function roleChip(role, showFor = true) {
   const kind = ROLES[role.kind] ? role.kind : "background";
   const label = ROLES[kind].label;
   const elText = role.element || role.detail || "";
@@ -158,23 +191,23 @@ export function roleChip(role, showFor = true) {
   const tip = `${label}${elText ? " (" + elText + part + ")" : ""}${showFor && role.for ? " for " + role.for : ""}. ${ROLES[kind].desc}`;
   return `<span class="chip r-${kind}" data-tip="${esc(tip)}">${esc(label)}${el}${who}</span>`;
 }
-export function otherCaseChip() {
+function otherCaseChip() {
   return `<span class="chip r-other" data-tip="This record belongs to another case in the same language database, for example a namesake.">Other case</span>`;
 }
-export function topRole(roles) {
+function topRole(roles) {
   const kinds = new Set((roles || []).map((r) => r.kind));
   for (const k of ROLE_PRIORITY) if (kinds.has(k)) return k;
   return kinds.size ? "background" : null;
 }
 
-export function legendHTML(kinds = ROLE_ORDER, extra = []) {
+function legendHTML(kinds = ROLE_ORDER, extra = []) {
   const items = kinds.map((k) => `<div class="item">${roleChip({ kind: k }, false).replace(/ data-tip="[^"]*"/, "")}<span class="desc">${esc(ROLES[k].desc)}</span></div>`);
   for (const x of extra) items.push(`<div class="item">${x.chip}<span class="desc">${esc(x.desc)}</span></div>`);
   return `<div class="legend" role="note" aria-label="Record labels">${items.join("")}</div>`;
 }
 
 // ---------- sorting ----------
-export function compareValues(a, b, dir) {
+function compareValues(a, b, dir) {
   const an = a === null || a === undefined || (typeof a === "number" && !isFinite(a));
   const bn = b === null || b === undefined || (typeof b === "number" && !isFinite(b));
   if (an && bn) return 0;
@@ -263,13 +296,40 @@ function initDataBanner() {
   if (header) header.after(b); else document.body.prepend(b);
 }
 
-export function initPage() {
+function initPage() {
   initTheme();
   initLinks();
   initTooltips();
   initDataBanner();
 }
 
-export function showError(container, msg) {
+function showError(container, msg) {
   container.innerHTML = `<div class="notice error" role="alert">${esc(msg)}</div>`;
 }
+
+return { CONFIG, LANGS, LANG_ORDER, ABILITIES, ROLES, ROLE_ORDER, ROLE_PRIORITY, ERROR_TYPES, KINDS, esc, $, $$, params, setParams, dataBase, usingSample, loadJSON, caseFile, traceFile, measureFormat, fmt, fmtInt, kindBadge, langBadge, okBadge, roleChip, otherCaseChip, topRole, legendHTML, compareValues, initPage, showError };
+})();
+(function () {
+// Generic page script: chrome, legends, citation, and measure definitions from the data (Methodology).
+const { initPage, legendHTML, loadJSON, esc, ABILITIES, CONFIG, $$ } = __common;
+
+initPage();
+for (const el of $$("[id^='legend-']")) el.innerHTML = legendHTML();
+const cite = document.getElementById("citation");
+if (cite && CONFIG.CITATION) cite.textContent = CONFIG.CITATION;
+
+(async function measureDefs() {
+  const box = document.getElementById("measure-defs");
+  if (!box) return;
+  const lb = await loadJSON("leaderboard.json");
+  if (!lb || !Array.isArray(lb.measures) || !lb.measures.length) return; // keep the static fallback
+  const known = new Set(ABILITIES.map((a) => a.key));
+  const groups = ABILITIES.map((a) => ({ label: a.label, ms: lb.measures.filter((m) => m.ability === a.key) }));
+  const other = lb.measures.filter((m) => !known.has(m.ability));
+  if (other.length) groups.push({ label: "Other", ms: other });
+  const dir = (m) => (m.higher_is_better === false ? " Lower is better." : m.higher_is_better === true ? " Higher is better." : "");
+  box.innerHTML = groups.filter((g) => g.ms.length).map((g) => `<h3>${esc(g.label)}</h3>
+    <dl class="measures">${g.ms.map((m) => `<dt>${esc(m.label)}</dt><dd>${esc((m.description || "") + dir(m))}</dd>`).join("")}</dl>`).join("");
+})();
+
+})();

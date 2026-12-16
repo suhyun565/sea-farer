@@ -1,4 +1,4 @@
-{
+(window.__FARER_DATA=window.__FARER_DATA||{})["leaderboard.json"]={
  "updated": "2026-12-16",
  "n_cases_per_lang": 60,
  "n_cases_total": 300,
@@ -41309,4 +41309,4 @@
    "notes": "Native speakers on the 32 human cases; no step limit; Strict Sound without the re-judge (marked records are the cited records). Small n: read with the intervals."
   }
  ]
-}
+};
