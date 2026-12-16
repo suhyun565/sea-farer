@@ -27,7 +27,7 @@
   </header>
   <main id="main" class="wrap">
     <h1>Leaderboard</h1>
-    <p class="prose muted">There are two tables. The private table compares models and humans on the same 32 cases that native speakers solved. The public table compares open-weight models on the full test split. Every model runs the same agent loop. Hover over a column name for its definition and over a value for its 95% confidence interval. Click a column name to sort.</p>
+    <p class="prose muted">There are two tables. The subset table compares models and humans on the same subset of 32 test cases that native speakers solved. The full table compares open-weight models on the full test split. Every model runs the same agent loop. Hover over a column name for its definition and over a value for its 95% confidence interval. Click a column name to sort.</p>
 
     <div class="toolbar" role="group" aria-label="Leaderboard filters">
       <div class="group">
@@ -50,12 +50,12 @@
     <div class="tabs" role="tablist" id="ability-tabs" aria-label="Ability" hidden></div>
     <div id="ability-note" class="small muted" style="margin:.6rem 0" hidden></div>
     <div id="set-note" hidden></div>
-    <h2 style="margin-top:1.4rem">Private <span class="small muted" style="font-weight:400">the 32 cases native speakers solved</span></h2>
-    <p class="small muted">Private cases. Open-weight models, frontier models and native speakers all solved the same 32 cases.</p>
+    <h2 style="margin-top:1.4rem">Subset <span class="small muted" style="font-weight:400">the 32 test cases native speakers solved</span></h2>
+    <p class="small muted">A subset of the test split. Open-weight models, frontier models and native speakers all solved the same 32 cases.</p>
     <div id="board" aria-live="polite"><p class="loading">Loading the leaderboard&hellip;</p></div>
 
-    <h2 style="margin-top:2rem">Public <span class="small muted" style="font-weight:400">the full test split, 1,237 cases</span></h2>
-    <p class="small muted">Public cases. Only the open-weight models ran the full test split (244 to 250 cases per language).</p>
+    <h2 style="margin-top:2rem">Full <span class="small muted" style="font-weight:400">the full test split, 1,237 cases</span></h2>
+    <p class="small muted">The full test split. Only the open-weight models ran the full test split (244 to 250 cases per language).</p>
     <div id="board-public" aria-live="polite"><p class="loading">Loading the leaderboard&hellip;</p></div>
 
     <div class="prose small muted" style="margin-top:1rem" hidden>
