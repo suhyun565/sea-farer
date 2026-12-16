@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard · SEA-FARER</title>
+  <meta name="description" content="Scores of open-weight models, frontier models and humans on the four abilities of SEA-FARER.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor" style="color:var(--accent)"/><path d="M16.5 5 L16.5 20 L24 20 Z" fill="var(--bg-elev)"/><path d="M15 8 L15 20 L9 20 Z" fill="var(--bg-elev)" opacity=".8"/><path d="M7 22 L25 22 L22.5 25.5 L9.5 25.5 Z" fill="var(--bg-elev)"/><path d="M5 28 q2.5 -1.6 5 0 t5 0 t5 0 t5 0" fill="none" stroke="var(--bg-elev)" stroke-width="1.4" stroke-linecap="round" opacity=".85"/></svg><span>SEA-FARER Leaderboard</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+        <a href="cases.html">Case browser</a>
+        <a href="submit.html">Evaluate</a>
+      </nav>
+      <button id="theme-toggle" class="btn small theme-toggle" type="button">Dark</button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Leaderboard</h1>
+    <p class="prose muted">There are two tables. The private table compares models and humans on the same 32 cases that native speakers solved. The public table compares open-weight models on the full test split. Every model runs the same agent loop. Hover over a column name for its definition and over a value for its 95% confidence interval. Click a column name to sort.</p>
+
+    <div class="toolbar" role="group" aria-label="Leaderboard filters">
+      <div class="group">
+        <span class="label" id="lang-label">Language</span>
+        <div class="seg" id="lang-seg" role="group" aria-labelledby="lang-label"></div>
+      </div>
+      <div class="group" hidden>
+        <span class="label" id="set-label">Cases</span>
+        <div class="seg" id="set-seg" role="group" aria-labelledby="set-label"></div>
+      </div>
+      <div class="group" hidden>
+        <span class="label" id="kind-label">Show</span>
+        <div class="seg" id="kind-seg" role="group" aria-labelledby="kind-label"></div>
+      </div>
+      <div class="group">
+        <label class="check"><input type="checkbox" id="show-ci"> Show 95% intervals</label>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" id="ability-tabs" aria-label="Ability" hidden></div>
+    <div id="ability-note" class="small muted" style="margin:.6rem 0" hidden></div>
+    <div id="set-note" hidden></div>
+    <h2 style="margin-top:1.4rem">Private <span class="small muted" style="font-weight:400">the 32 cases native speakers solved</span></h2>
+    <p class="small muted">Private cases. Open-weight models, frontier models and native speakers all solved the same 32 cases.</p>
+    <div id="board" aria-live="polite"><p class="loading">Loading the leaderboard&hellip;</p></div>
+
+    <h2 style="margin-top:2rem">Public <span class="small muted" style="font-weight:400">the full test split, 1,237 cases</span></h2>
+    <p class="small muted">Public cases. Only the open-weight models ran the full test split (244 to 250 cases per language).</p>
+    <div id="board-public" aria-live="polite"><p class="loading">Loading the leaderboard&hellip;</p></div>
+
+    <div class="prose small muted" style="margin-top:1rem" hidden>
+      <p><span class="dir">&uarr;</span> higher is better, <span class="dir">&darr;</span> lower is better. Bold marks the best model in each column.</p>
+      <p>Humans are native speakers who solved 32 cases with the same search tool. Sixteen native speakers solved the 32 cases in 73 runs, the runs the paper reports. The sample is small and the intervals wide, so the comparison shows which failures humans show, not how often. Humans are scored without the re-judging step of Strict Sound.</p>
+      <p>Pooled rows put all runs of every open-weight or every frontier model together. Pooled rows, human rows and rows with fewer than 30 runs are not ranked.</p>
+      <p id="updated"></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>SEA-FARER. Anonymous submission under double-blind review.</span>
+      <span><a data-paper-link>Paper (anonymous, under review)</a> &middot; <a data-code-link>Code (link after review)</a></span>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEA-FARER</title>
+  <meta name="claude:search" content="Project site for SEA-FARER, a diagnostic benchmark of agentic reasoning in five Southeast Asian languages built on murder investigation cases. Visitors browse a leaderboard of models and native speakers, read cases with labelled records, replay search traces step by step and see how to submit a model. A clean research-benchmark website like a leaderboard and dataset explorer.">
+  <meta name="description" content="SEA-FARER is a diagnostic evaluation framework of murder investigations in five Southeast Asian languages.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor" style="color:var(--accent)"/><path d="M16.5 5 L16.5 20 L24 20 Z" fill="var(--bg-elev)"/><path d="M15 8 L15 20 L9 20 Z" fill="var(--bg-elev)" opacity=".8"/><path d="M7 22 L25 22 L22.5 25.5 L9.5 25.5 Z" fill="var(--bg-elev)"/><path d="M5 28 q2.5 -1.6 5 0 t5 0 t5 0 t5 0" fill="none" stroke="var(--bg-elev)" stroke-width="1.4" stroke-linecap="round" opacity=".85"/></svg><span>SEA-FARER Leaderboard</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="cases.html">Case browser</a>
+        <a href="submit.html">Evaluate</a>
+      </nav>
+      <button id="theme-toggle" class="btn small theme-toggle" type="button">Dark</button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="kicker">Diagnostic evaluation framework &middot; ACL submission under review</div>
+      <h1 id="hero-title">SEA-FARER traces an agent's answer back to the records it rests on</h1>
+      <p class="lead">Agents are increasingly asked to search a user's personal records in the user's own language, yet how they reason from such records remains unclear. SEA-FARER is a diagnostic evaluation framework of murder investigations in five Southeast Asian languages. An agent searches e-mails, messages, call logs, calendar entries and receipts, and names the murderer with the records that prove it.</p>
+
+
+    </section>
+
+
+    <section aria-labelledby="roles">
+      <h2 id="roles">Every record has a fixed role</h2>
+      <div class="prose">
+        <p>Every case is built on two reasoning trees, one per suspect. The root is the claim that the suspect killed the victim, its children are means, motive and opportunity, and the leaves are the records an agent can search. The innocent suspect lacks one element, the decisive element. Only the murderer's records prove it, so the decisive records alone separate the two suspects. A pivot pair splits one decisive fact into two records that corroborate each other only when joined. A decoy pair gives the innocent suspect a record that makes them look guilty and a clearing record that shows they are not.</p>
+      </div>
+<svg class="tree-fig" viewBox="0 0 760 222" role="img" aria-labelledby="tree-title tree-desc">
+<title id="tree-title">Two reasoning trees of one case</title>
+<desc id="tree-desc">Each suspect has a tree with means, motive and opportunity. Under the murderer's means are decisive records, two of them a pivot pair. Under the innocent suspect's means are a red herring, a decoy record and the clearing record. The other elements hold evidence records.</desc>
+<g class="node"><rect x="40" y="8" width="280" height="44" rx="6"/><text x="180" y="27" text-anchor="middle" font-size="13" font-weight="700">Murderer killed the victim</text><text x="180" y="44" text-anchor="middle" font-size="11" style="fill:var(--fg-muted)">has all three elements</text></g>
+<path class="edge" d="M180 52 C 180 72, 60 72, 60 92"/>
+<g class="node"><rect x="8" y="92" width="104" height="28" rx="5"/><text x="60" y="110" text-anchor="middle" font-size="12" font-weight="600">Means</text></g>
+<path class="edge" d="M60 120 L60 136"/>
+<rect x="12" y="136" width="96" height="20" rx="4" style="fill:var(--r-decisive-soft);stroke:var(--r-decisive)"/><text x="60" y="150" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-decisive)">Decisive</text>
+<path class="edge" d="M60 156 L60 162"/>
+<rect x="12" y="162" width="96" height="20" rx="4" style="fill:var(--r-pivot-soft);stroke:var(--r-pivot)"/><text x="60" y="176" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-pivot)">Pivot</text>
+<path class="edge" d="M60 182 L60 188"/>
+<rect x="12" y="188" width="96" height="20" rx="4" style="fill:var(--r-pivot-soft);stroke:var(--r-pivot)"/><text x="60" y="202" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-pivot)">Pivot</text>
+<path class="edge" d="M180 52 C 180 72, 180 72, 180 92"/>
+<g class="node"><rect x="128" y="92" width="104" height="28" rx="5"/><text x="180" y="110" text-anchor="middle" font-size="12" font-weight="600">Motive</text></g>
+<path class="edge" d="M180 120 L180 136"/>
+<rect x="132" y="136" width="96" height="20" rx="4" style="fill:var(--r-evidence-soft);stroke:var(--r-evidence)"/><text x="180" y="150" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-evidence)">Evidence</text>
+<path class="edge" d="M180 156 L180 162"/>
+<rect x="132" y="162" width="96" height="20" rx="4" style="fill:var(--r-evidence-soft);stroke:var(--r-evidence)"/><text x="180" y="176" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-evidence)">Evidence</text>
+<path class="edge" d="M180 52 C 180 72, 300 72, 300 92"/>
+<g class="node"><rect x="248" y="92" width="104" height="28" rx="5"/><text x="300" y="110" text-anchor="middle" font-size="12" font-weight="600">Opportunity</text></g>
+<path class="edge" d="M300 120 L300 136"/>
+<rect x="252" y="136" width="96" height="20" rx="4" style="fill:var(--r-evidence-soft);stroke:var(--r-evidence)"/><text x="300" y="150" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-evidence)">Evidence</text>
+<path class="edge" d="M300 156 L300 162"/>
+<rect x="252" y="162" width="96" height="20" rx="4" style="fill:var(--r-evidence-soft);stroke:var(--r-evidence)"/><text x="300" y="176" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-evidence)">Evidence</text>
+<g class="node"><rect x="440" y="8" width="280" height="44" rx="6"/><text x="580" y="27" text-anchor="middle" font-size="13" font-weight="700">Innocent suspect killed the victim</text><text x="580" y="44" text-anchor="middle" font-size="11" style="fill:var(--fg-muted)">lacks the decisive element</text></g>
+<path class="edge" d="M580 52 C 580 72, 460 72, 460 92"/>
+<g class="node"><rect x="408" y="92" width="104" height="28" rx="5"/><text x="460" y="110" text-anchor="middle" font-size="12" font-weight="600">Means</text></g>
+<path class="edge" d="M460 120 L460 136"/>
+<rect x="412" y="136" width="96" height="20" rx="4" style="fill:var(--r-red_herring-soft);stroke:var(--r-red_herring)"/><text x="460" y="150" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-red_herring)">Red herring</text>
+<path class="edge" d="M460 156 L460 162"/>
+<rect x="412" y="162" width="96" height="20" rx="4" style="fill:var(--r-decoy-soft);stroke:var(--r-decoy)"/><text x="460" y="176" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-decoy)">Decoy</text>
+<path class="edge" d="M460 182 L460 188"/>
+<rect x="412" y="188" width="96" height="20" rx="4" style="fill:var(--r-clearing-soft);stroke:var(--r-clearing)"/><text x="460" y="202" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-clearing)">Clearing</text>
+<path class="edge" d="M580 52 C 580 72, 580 72, 580 92"/>
+<g class="node"><rect x="528" y="92" width="104" height="28" rx="5"/><text x="580" y="110" text-anchor="middle" font-size="12" font-weight="600">Motive</text></g>
+<path class="edge" d="M580 120 L580 136"/>
+<rect x="532" y="136" width="96" height="20" rx="4" style="fill:var(--r-evidence-soft);stroke:var(--r-evidence)"/><text x="580" y="150" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-evidence)">Evidence</text>
+<path class="edge" d="M580 156 L580 162"/>
+<rect x="532" y="162" width="96" height="20" rx="4" style="fill:var(--r-evidence-soft);stroke:var(--r-evidence)"/><text x="580" y="176" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-evidence)">Evidence</text>
+<path class="edge" d="M580 52 C 580 72, 700 72, 700 92"/>
+<g class="node"><rect x="648" y="92" width="104" height="28" rx="5"/><text x="700" y="110" text-anchor="middle" font-size="12" font-weight="600">Opportunity</text></g>
+<path class="edge" d="M700 120 L700 136"/>
+<rect x="652" y="136" width="96" height="20" rx="4" style="fill:var(--r-evidence-soft);stroke:var(--r-evidence)"/><text x="700" y="150" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-evidence)">Evidence</text>
+<path class="edge" d="M700 156 L700 162"/>
+<rect x="652" y="162" width="96" height="20" rx="4" style="fill:var(--r-evidence-soft);stroke:var(--r-evidence)"/><text x="700" y="176" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--r-evidence)">Evidence</text>
+</svg>
+
+      <div id="legend-home"></div>
+      <div class="btn-row" style="margin-top:1.2rem">
+        <a class="btn primary" href="leaderboard.html">View the leaderboard</a>
+        <a class="btn" href="cases.html">Browse the cases</a>
+        <a class="btn" href="submit.html">Evaluate your model</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="findings">
+      <h2 id="findings">Main findings</h2>
+      <p class="prose">We evaluate 16 open-weight models, analyse 4,800 of their thinking traces, and compare them with native speakers, who solve 32 of the cases with the same search tool, and with three frontier proprietary models.</p>
+      <ol class="findings prose">
+        <li><b>Like humans</b>, open-weight agents find a decisive record early but seldom go on to the record that corroborates it.</li>
+        <li><b>Unlike humans</b>, they seldom check the record that clears the other suspect and do not know when to stop searching.</li>
+        <li><b>Frontier models</b>, in contrast, behave more like humans and, following up the rarest words of the first record, find the corroborating record even more often than humans do.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="top">
+      <h2 id="top">Top of the leaderboard</h2>
+      <p class="muted small">Sound and Accuracy over all languages on the 32 cases that humans solved, with the native speakers for comparison.</p>
+      <div id="top-table"><p class="loading">Loading the leaderboard&hellip;</p></div>
+      <div class="nav-cards">
+        <a class="card nav-card" href="leaderboard.html"><h3>Leaderboard &rarr;</h3><p>Compare models and native speakers. The private table compares models and humans on the 32 cases native speakers solved, and the public table compares open-weight models on the full test split. Filter by language and click a column to sort.</p></a>
+        <a class="card nav-card" href="cases.html"><h3>Case browser &rarr;</h3><p>See how each case's records sit on the two suspects' reasoning trees, and click a record to read it. Below, replay how agents and native speakers searched the case as a thinking graph.</p></a>
+        <a class="card nav-card" href="submit.html"><h3>Evaluate &rarr;</h3><p>Evaluate your own model with the evaluation framework. Pick a language and it runs with the same harness, search tool and scorer as the paper, then shows the results next to the leaderboard models.</p></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>SEA-FARER. Anonymous submission under double-blind review.</span>
+      <span><a data-paper-link>Paper (anonymous, under review)</a> &middot; <a data-code-link>Code (link after review)</a></span>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluate · SEA-FARER</title>
+  <meta name="description" content="Evaluate a model on SEA-FARER and get its aggregate scores.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor" style="color:var(--accent)"/><path d="M16.5 5 L16.5 20 L24 20 Z" fill="var(--bg-elev)"/><path d="M15 8 L15 20 L9 20 Z" fill="var(--bg-elev)" opacity=".8"/><path d="M7 22 L25 22 L22.5 25.5 L9.5 25.5 Z" fill="var(--bg-elev)"/><path d="M5 28 q2.5 -1.6 5 0 t5 0 t5 0 t5 0" fill="none" stroke="var(--bg-elev)" stroke-width="1.4" stroke-linecap="round" opacity=".85"/></svg><span>SEA-FARER Leaderboard</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="cases.html">Case browser</a>
+        <a href="submit.html" aria-current="page">Evaluate</a>
+      </nav>
+      <button id="theme-toggle" class="btn small theme-toggle" type="button">Dark</button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Evaluate</h1>
+    <div class="grid-2" style="align-items:start">
+      <div>
+        <p class="prose">Try the SEA-FARER evaluation framework on your own model. Pick a language, and the model is evaluated on that language's private cases with the paper's agent harness, search tool and scorer.</p>
+        <div id="api-notice"></div>
+
+        <form id="submit-form" novalidate aria-describedby="form-help">
+          <fieldset>
+            <legend>Model</legend>
+            <div class="radio-cards" role="radiogroup" aria-label="Model source">
+              <label><input type="radio" name="kind" value="hf" checked><span>Hugging Face model<span class="d">Open weights, served by us with vLLM.</span></span></label>
+              <label><input type="radio" name="kind" value="api"><span>API model<span class="d">Called with your API key through the provider.</span></span></label>
+            </div>
+
+            <div id="hf-fields">
+              <div class="field" id="f-hf-model">
+                <label for="hf_model">Model id</label>
+                <input type="text" id="hf_model" name="hf_model" placeholder="org/model-name" autocomplete="off" spellcheck="false" aria-describedby="hf_model-hint hf_model-err">
+                <span class="hint" id="hf_model-hint">The repository id on the Hugging Face Hub, for example <code>org/model-name</code>. The model must be public.</span>
+                <span class="error-text" id="hf_model-err" aria-live="polite"></span>
+              </div>
+              <div class="field" id="f-hf-revision" style="display:none">
+                <label for="hf_revision">Revision <span class="hint">(optional)</span></label>
+                <input type="text" id="hf_revision" name="hf_revision" placeholder="main" autocomplete="off" spellcheck="false" aria-describedby="hf_revision-hint hf_revision-err">
+                <span class="hint" id="hf_revision-hint">A branch, tag or commit hash. Leave empty for the default branch.</span>
+                <span class="error-text" id="hf_revision-err" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div id="api-fields" hidden>
+              <div class="field" id="f-provider">
+                <label for="provider">Provider</label>
+                <select id="provider" name="provider" aria-describedby="provider-err">
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Anthropic</option>
+                  <option value="gemini">Google Gemini</option>
+                  <option value="xai">xAI</option>
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="openai_compatible">Other OpenAI-compatible</option>
+                </select>
+                <span class="error-text" id="provider-err" aria-live="polite"></span>
+              </div>
+              <div class="field" id="f-base-url" hidden>
+                <label for="base_url">Base URL</label>
+                <input type="url" id="base_url" name="base_url" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false" aria-describedby="base_url-hint base_url-err">
+                <span class="hint" id="base_url-hint">The OpenAI-compatible endpoint, starting with <code>https://</code>.</span>
+                <span class="error-text" id="base_url-err" aria-live="polite"></span>
+              </div>
+              <div class="field" id="f-model-name">
+                <label for="model_name">Model name</label>
+                <input type="text" id="model_name" name="model_name" placeholder="model-name" autocomplete="off" spellcheck="false" aria-describedby="model_name-hint model_name-err">
+                <span class="hint" id="model_name-hint">The model name exactly as the provider's API expects it.</span>
+                <span class="error-text" id="model_name-err" aria-live="polite"></span>
+              </div>
+              <div class="field" id="f-api-key">
+                <label for="api_key">API key</label>
+                <input type="password" id="api_key" name="api_key" autocomplete="off" spellcheck="false" aria-describedby="api_key-hint api_key-err">
+                <span class="hint" id="api_key-hint">Encrypted in transit, used once for this run and then deleted. It is never stored or shown.</span>
+                <span class="error-text" id="api_key-err" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Run</legend>
+            <div class="field" id="f-lang">
+              <label for="lang">Language</label>
+              <select id="lang" name="lang" aria-describedby="lang-err">
+                <option value="">Choose a language</option>
+              </select>
+              <span class="error-text" id="lang-err" aria-live="polite"></span>
+            </div>
+            <div class="field" id="f-ack">
+              <label class="check"><input type="checkbox" id="ack" aria-describedby="ack-err"> I understand that only aggregate scores are returned and that the model is not added to the public leaderboard.</label>
+              <span class="error-text" id="ack-err" aria-live="polite"></span>
+            </div>
+          </fieldset>
+
+          <div class="btn-row">
+            <button class="btn primary" type="submit" id="submit-btn">Start evaluation</button>
+            <span id="form-help" class="small muted">No account and no e-mail address needed. Keep your ticket to check the result.</span>
+          </div>
+          <div id="form-msg" role="alert" aria-live="assertive"></div>
+        </form>
+
+      </div>
+
+      <aside>
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.1rem">What happens</h2>
+          <ul class="facts">
+            <li>The model runs on the private cases of the chosen language, with the same harness, search tool and scorer as the paper.</li>
+            <li>Only aggregate scores are returned. No traces, answers or per-case results are returned.</li>
+            <li>Runs are queued and limited. <span id="limits"></span></li>
+            <li>An API key is encrypted in transit, used once for the run and then deleted. It is never stored or shown.</li>
+            <li>Submitted models are not added to the public leaderboard. The results show the leaderboard rows of the same language and cases for comparison.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:1rem">
+          <h2 style="margin-top:0;font-size:1.1rem">Check a ticket</h2>
+          <form id="ticket-form" class="field" style="margin:0">
+            <label for="ticket-input">Ticket</label>
+            <input type="text" id="ticket-input" autocomplete="off" spellcheck="false" placeholder="Ticket from your submission">
+            <span class="error-text" id="ticket-err" aria-live="polite"></span>
+            <div class="btn-row" style="margin-top:.4rem"><button class="btn" type="submit">Check status</button></div>
+          </form>
+          <div id="recent-tickets" class="small muted"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="status-section" hidden aria-labelledby="status-title">
+      <h2 id="status-title">Status</h2>
+      <div id="status-box" class="status-box" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>SEA-FARER. Anonymous submission under double-blind review.</span>
+      <span><a data-paper-link>Paper (anonymous, under review)</a> &middot; <a data-code-link>Code (link after review)</a></span>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/submit.js"></script>
+</body>
+</html>

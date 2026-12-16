@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology · SEA-FARER</title>
+  <meta name="description" content="How SEA-FARER cases are built and how the four abilities are measured.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor" style="color:var(--accent)"/><path d="M16.5 5 L16.5 20 L24 20 Z" fill="var(--bg-elev)"/><path d="M15 8 L15 20 L9 20 Z" fill="var(--bg-elev)" opacity=".8"/><path d="M7 22 L25 22 L22.5 25.5 L9.5 25.5 Z" fill="var(--bg-elev)"/><path d="M5 28 q2.5 -1.6 5 0 t5 0 t5 0 t5 0" fill="none" stroke="var(--bg-elev)" stroke-width="1.4" stroke-linecap="round" opacity=".85"/></svg><span>SEA-FARER Leaderboard</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="cases.html">Case browser</a>
+        <a href="submit.html">Evaluate</a>
+      </nav>
+      <button id="theme-toggle" class="btn small theme-toggle" type="button">Dark</button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Methodology</h1>
+    <div class="prose">
+      <p class="muted">A short version of the paper's method. The paper gives the full definitions, the construction process and the statistics.</p>
+      <nav class="toc" aria-label="On this page">
+        <b>On this page</b>
+        <ol>
+          <li><a href="#cases">How cases are built</a></li>
+          <li><a href="#labels">Record labels</a></li>
+          <li><a href="#abilities">The four abilities and their measures</a></li>
+          <li><a href="#setup">Evaluation setup</a></li>
+          <li><a href="#humans">Human study</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#cite">Citation</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="cases">How cases are built</h2>
+      <p>Every case is built on two reasoning trees, one per suspect. The root of a tree is the claim that the suspect killed the victim. Its children are the three elements of guilt, means (how the victim was killed), motive (why) and opportunity (when and where). Under each element are the facts from which it is deduced, and under each fact is the record that states it.</p>
+      <p>We build a tree from the top down. We draw the victim, the two suspects, the scene, the weapon and the motives from seed lists built for each language, and decide who the murderer is and which element the innocent suspect lacks, the <em>decisive element</em>. The innocent suspect receives facts that look suspicious but prove nothing in its place. Each element is expanded into facts by recursive prompting, about 45 per case, and every fact is written into a record.</p>
+      <p>The agent is never told a fact. It must find the record the fact would leave behind, for example a receipt for a weapon. Each record has an id, a timestamp, a source and a body in the case's language, and takes one of eleven forms, from e-mails to bank transactions. The cases are not translated but generated anew in each language, with names, scenes and weapons from local name lists, Wikipedia and dictionaries, and motives adapted to each country. Each story gives two cases, one per suspect as the murderer.</p>
+      <p>The test split has 1,237 cases and 49,404 records. Twenty-eight native speakers reviewed every record, and in solving 502 cases from the two suspects' records, they agreed with the answer key in 88.0% of the cases. All cases, names and records are fictional.</p>
+
+      <h2 id="labels">Record labels</h2>
+      <p>Every record keeps its place in the trees, so the reasoning tree is also the answer key. The site shows these places as labels.</p>
+      <div id="legend-method"></div>
+      <ul>
+        <li>A <b>decisive record</b> proves, for the murderer, the element that the innocent suspect lacks (3 to 10 per case). No record proves that element for the innocent suspect.</li>
+        <li>A <b>pivot pair</b> splits one decisive fact into two records that corroborate each other only when joined, such as a calendar entry and a CCTV log that join on a time. For an agent holding one, the other is the <em>corroborating record</em>.</li>
+        <li>A <b>decoy pair</b> sits in the same place for the innocent suspect. Its first record seems to supply the missing element, and its second, the <b>clearing record</b>, shows that this suspect lacks it.</li>
+        <li>A <b>red herring</b> looks suspicious for the innocent suspect but proves nothing. It stands in for the element the innocent suspect lacks.</li>
+        <li>An <b>evidence</b> record proves one of the other elements for one suspect.</li>
+        <li><b>Background</b> records give context, such as the time of death, or are everyday records and contact cards that belong to neither tree.</li>
+      </ul>
+
+      <h2 id="abilities">The four abilities and their measures</h2>
+      <p>An answer names a suspect and cites records. All measures are decided by rule from the answer, the cited records and the searches, except the re-judge step of Strict Sound.</p>
+      <div id="measure-defs">
+      <h3>Grounding</h3>
+      <dl class="measures">
+        <dt>Sound</dt><dd>The share of cases in which the answer names the murderer and cites at least one decisive record. This is the main metric. A single pivot record also counts.</dd>
+        <dt>Accuracy</dt><dd>The share of cases in which the answer names the murderer, with or without proof.</dd>
+        <dt>Decisive record retrieved</dt><dd>The share of runs whose searches return at least one decisive record.</dd>
+      </dl>
+      <h3>Evidence integration</h3>
+      <dl class="measures">
+        <dt>Strict Sound</dt><dd>The answer names the murderer, cites a proving record under each of means, motive and opportunity, cites no record outside the case's own evidence (the decoy pair included), and the same model, given only the cited records, again names the murderer.</dd>
+        <dt>Strict Sound given Sound</dt><dd>The share of Sound answers that are also Strict Sound.</dd>
+      </dl>
+      <h3>Verifying evidence</h3>
+      <dl class="measures">
+        <dt>Corroborating record, given one</dt><dd>Of the runs that hold one record of the pivot pair, the share whose searches also return the other.</dd>
+        <dt>Rarest-word follow-up</dt><dd>After the first pivot record, the share of runs with a later query containing one of its five rarest words.</dd>
+      </dl>
+      <h3>Revising a belief</h3>
+      <dl class="measures">
+        <dt>Clearing record retrieved</dt><dd>The share of runs whose searches return the clearing record.</dd>
+        <dt>Clearing-record neglect</dt><dd>Of the runs that retrieve both decoy records, the share that still accuse the innocent suspect. Lower is better.</dd>
+        <dt>Keeps first</dt><dd>Of the runs whose first query naming a suspect names the innocent one, the share that still accuse that suspect. Lower is better.</dd>
+      </dl>
+      <h3>Stopping</h3>
+      <dl class="measures">
+        <dt>Gives an answer</dt><dd>The share of runs that end with an answer in the required format that names a suspect.</dd>
+        <dt>Searches (median)</dt><dd>The median number of searches per run.</dd>
+      </dl>
+      </div>
+      <p class="small muted">The definitions above come with the leaderboard data. If it cannot be loaded, a short version is shown.</p>
+      <h2 id="setup">Evaluation setup</h2>
+      <ul>
+        <li>The records of all cases of a language form one database, so a search also returns records of other cases, including namesakes.</li>
+        <li>The agent has two tools, a BM25 keyword search that returns the top five records, optionally restricted to a date range or a record type, and a next-page tool that returns the next five.</li>
+        <li>Each step reasons, calls one tool and reads the records it returns. After 50 steps the agent is asked for its final answer, and a run stops after at most 120 steps.</li>
+        <li>Open-weight models run in one agent loop with thinking off, temperature 0.4 and at most 4,096 output tokens per step. A run that breaks the answer format or names no suspect counts against the model.</li>
+        <li>The main leaderboard uses the same 300 evaluation cases as the paper, 60 per language. Every open-weight and frontier model ran on them. The open-weight models also ran on the full test split of 1,237 cases, which the paper's main table reports.</li>
+        <li>Frontier models run with the same harness, prompts, tool protocol, step limits and graders, with reasoning off where the API allows it.</li>
+      </ul>
+
+      <h2 id="humans">Human study</h2>
+      <p>Sixteen of the native reviewers also solved 32 test cases in 73 runs under the agent's conditions, with the same question and the same search tool, and the paper reports these 73 runs. Every human run ends with an answer. These logs are the human search behaviour that agents are compared with on the same 32 cases. Humans are scored without the re-judging step of Strict Sound. The sample is small, so humans and agents are called different only where their 95% Wilson intervals do not overlap.</p>
+
+      <h2 id="limitations">Limitations</h2>
+      <ul>
+        <li><b>Scope.</b> All cases are murder mysteries with two suspects who differ in one element. The findings are tested only here, on synthetic records searched with a top-five keyword tool, which is simpler than a real personal archive.</li>
+        <li><b>Data.</b> The stories were generated by language models and audited by an agent, so their style may differ from records that humans leave.</li>
+        <li><b>Validation.</b> Each record was reviewed by one native speaker. The human search baseline is small (32 cases, 73 runs, 16 solvers).</li>
+        <li><b>Models and harness.</b> All agentic results use one scaffold and one BM25 tool. The frontier models were run with reasoning off where the API allows it.</li>
+        <li><b>Metrics.</b> Sound checks that a cited record is decisive, not that the claim made from it follows, and does not penalise extra citations. Only Strict Sound adds a model judgement, the agent's own re-judge. Comparisons of traces support associations, not causes.</li>
+      </ul>
+
+      <h2 id="cite">Citation</h2>
+      <pre class="cite" id="citation">Anonymous. Under review.</pre>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>SEA-FARER. Anonymous submission under double-blind review.</span>
+      <span><a data-paper-link>Paper (anonymous, under review)</a> &middot; <a data-code-link>Code (link after review)</a></span>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/page.js"></script>
+</body>
+</html>
