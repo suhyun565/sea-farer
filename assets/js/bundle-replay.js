@@ -121,21 +121,26 @@ async function loadJSON(rel) {
   // Deployed copy: per-case files are bundled per language (data/b/<kind>-<lang>.json).
   const m = /^(cases|traces)\/([^/]+)\.json$/.exec(rel);
   if (m && m[2] === "index") return loadJSON("case-index.json");
-  if (m) {
-    const id = decodeURIComponent(m[2]);
-    const all = await loadJSON("b/" + m[1] + "-" + id.split("-")[0] + ".json");
-    return (all && all[id]) || null;
-  }
+  const file = m ? "c/" + decodeURIComponent(m[2]) : rel;
   const url = dataBase() + rel;
   if (jsonCache.has(url)) return jsonCache.get(url);
   const p = new Promise((resolve) => {
     const D = (window.__FARER_DATA = window.__FARER_DATA || {});
     if (rel in D) { resolve(D[rel]); return; }
-    const s = document.createElement("script");
-    s.src = dataBase() + "js/" + rel + ".js";
-    s.onload = () => resolve(D[rel] ?? null);
-    s.onerror = () => { console.warn("Missing data file", s.src); resolve(null); };
-    document.head.appendChild(s);
+    const src = dataBase() + "js/" + (m ? file : rel) + ".js";
+    if (!window.__farerLoads) window.__farerLoads = new Map();
+    let ld = window.__farerLoads.get(src);
+    if (!ld) {
+      ld = new Promise((done) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => done(true);
+        s.onerror = () => { console.warn("Missing data file", src); done(false); };
+        document.head.appendChild(s);
+      });
+      window.__farerLoads.set(src, ld);
+    }
+    ld.then(() => resolve(D[rel] ?? null));
   });
   jsonCache.set(url, p);
   return p;
