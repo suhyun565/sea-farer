@@ -1,5 +1,5 @@
 (window.__FARER_DATA=window.__FARER_DATA||{})["leaderboard.json"]={
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "n_cases_per_lang": 60,
  "n_cases_total": 300,
  "case_sets": {
@@ -40977,16 +40977,16 @@
    "n": 16,
    "n_cases": 8,
    "values": {
-    "sound": 87.5,
+    "sound": 93.8,
     "strict_sound": 12.5,
-    "accuracy": 93.8,
+    "accuracy": 100.0,
     "decisive_retrieved": 93.8,
     "first_decisive_search_median": 4,
-    "strict_given_sound": 14.3,
-    "strict_lenient": 62.5,
+    "strict_given_sound": 13.3,
+    "strict_lenient": 68.8,
     "pivot_retrieved": 93.8,
     "corroborating_given_one": 33.3,
-    "sound_both_pivots": 28.6,
+    "sound_both_pivots": 26.7,
     "rarest_followup": 0.0,
     "clearing_retrieved": 37.5,
     "neglect": 0.0,
@@ -40998,28 +40998,28 @@
    },
    "ci": {
     "sound": [
-     64.0,
-     96.5
+     71.7,
+     98.9
     ],
     "strict_sound": [
      3.5,
      36.0
     ],
     "accuracy": [
-     71.7,
-     98.9
+     80.6,
+     100.0
     ],
     "decisive_retrieved": [
      71.7,
      98.9
     ],
     "strict_given_sound": [
-     4.0,
-     39.9
+     3.7,
+     37.9
     ],
     "strict_lenient": [
-     38.6,
-     81.5
+     44.4,
+     85.8
     ],
     "pivot_retrieved": [
      71.7,
@@ -41030,8 +41030,8 @@
      58.3
     ],
     "sound_both_pivots": [
-     11.7,
-     54.6
+     10.9,
+     52.0
     ],
     "rarest_followup": [
      -0.0,
@@ -41064,11 +41064,11 @@
     "accuracy": 16,
     "decisive_retrieved": 16,
     "first_decisive_search_median": 15,
-    "strict_given_sound": 14,
+    "strict_given_sound": 15,
     "strict_lenient": 16,
     "pivot_retrieved": 16,
     "corroborating_given_one": 15,
-    "sound_both_pivots": 14,
+    "sound_both_pivots": 15,
     "rarest_followup": 15,
     "clearing_retrieved": 16,
     "neglect": 4,
@@ -41203,16 +41203,16 @@
    "n": 73,
    "n_cases": 32,
    "values": {
-    "sound": 68.5,
+    "sound": 69.9,
     "strict_sound": 17.8,
-    "accuracy": 78.1,
+    "accuracy": 79.5,
     "decisive_retrieved": 94.5,
     "first_decisive_search_median": 3,
-    "strict_given_sound": 26.0,
-    "strict_lenient": 42.5,
+    "strict_given_sound": 25.5,
+    "strict_lenient": 43.8,
     "pivot_retrieved": 75.3,
     "corroborating_given_one": 43.6,
-    "sound_both_pivots": 32.0,
+    "sound_both_pivots": 31.4,
     "rarest_followup": 23.6,
     "clearing_retrieved": 41.1,
     "neglect": 16.7,
@@ -41224,28 +41224,28 @@
    },
    "ci": {
     "sound": [
-     57.1,
-     78.0
+     58.6,
+     79.2
     ],
     "strict_sound": [
      10.7,
      28.1
     ],
     "accuracy": [
-     67.3,
-     86.0
+     68.8,
+     87.1
     ],
     "decisive_retrieved": [
      86.7,
      97.8
     ],
     "strict_given_sound": [
-     15.9,
-     39.6
+     15.5,
+     38.9
     ],
     "strict_lenient": [
-     31.8,
-     53.9
+     33.0,
+     55.2
     ],
     "pivot_retrieved": [
      64.4,
@@ -41256,8 +41256,8 @@
      56.7
     ],
     "sound_both_pivots": [
-     20.8,
-     45.8
+     20.3,
+     45.0
     ],
     "rarest_followup": [
      14.4,
@@ -41290,11 +41290,11 @@
     "accuracy": 73,
     "decisive_retrieved": 73,
     "first_decisive_search_median": 69,
-    "strict_given_sound": 50,
+    "strict_given_sound": 51,
     "strict_lenient": 73,
     "pivot_retrieved": 73,
     "corroborating_given_one": 55,
-    "sound_both_pivots": 50,
+    "sound_both_pivots": 51,
     "rarest_followup": 55,
     "clearing_retrieved": 73,
     "neglect": 24,
