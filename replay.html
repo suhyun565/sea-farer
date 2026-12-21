@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trace replay · SEA-FARER</title>
+  <meta name="description" content="Replay how agents and humans searched a SEA-FARER case, step by step.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/theme.js"></script>
+<script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");document.write('<base target="_top">');}</script>
+<style>html.embed .site-header,html.embed .site-footer,html.embed .skip-link,html.embed #main>h1,html.embed #main>p.prose,html.embed #picker,html.embed #replay-root>h2,html.embed #replay-root>.question,html.embed #replay-root>p.small{display:none!important}html.embed body{background:transparent}html.embed #main{padding:0;max-width:none}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor" style="color:var(--accent)"/><path d="M16.5 5 L16.5 20 L24 20 Z" fill="var(--bg-elev)"/><path d="M15 8 L15 20 L9 20 Z" fill="var(--bg-elev)" opacity=".8"/><path d="M7 22 L25 22 L22.5 25.5 L9.5 25.5 Z" fill="var(--bg-elev)"/><path d="M5 28 q2.5 -1.6 5 0 t5 0 t5 0 t5 0" fill="none" stroke="var(--bg-elev)" stroke-width="1.4" stroke-linecap="round" opacity=".85"/></svg><span>SEA-FARER Leaderboard</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="cases.html">Case browser</a>
+      </nav>
+      <button id="theme-toggle" class="btn small theme-toggle" type="button">Dark</button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Trace replay</h1>
+    <p class="prose muted">Pick a case and a run to follow it step by step. Each search shows the records it returned with their labels, so you can see when the solver reaches a decisive, pivot or clearing record. Choose a second run to compare two solvers on the same case.</p>
+
+    <form class="toolbar" id="picker" aria-label="Choose a case">
+      <div class="group">
+        <label class="label" for="p-lang">Language</label>
+        <select id="p-lang"><option value="">All languages</option></select>
+      </div>
+      <div class="group">
+        <label class="label" for="p-case">Case</label>
+        <input type="text" id="p-case" list="p-case-list" placeholder="Case id" autocomplete="off" spellcheck="false">
+        <datalist id="p-case-list"></datalist>
+      </div>
+      <div class="group">
+        <label class="check"><input type="checkbox" id="p-human"> Only cases solved by humans</label>
+      </div>
+      <div class="group">
+        <button class="btn primary" type="submit">Load case</button>
+      </div>
+    </form>
+
+    <div id="replay-root"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>SEA-FARER. Anonymous submission under double-blind review.</span>
+      <span><a data-paper-link>Paper (anonymous, under review)</a> &middot; <a data-code-link>Code (link after review)</a></span>
+    </div>
+  </footer>
+  <script src="assets/js/bundle-replay.js"></script>
+</body>
+</html>
